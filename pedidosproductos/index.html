@@ -227,10 +227,9 @@ body{background:var(--bg);}
   <!-- ===== PANEL ===== -->
   <section id="v-pan" hidden>
     <div id="login" class="card">
-      <h2>Ingreso de veterinarios</h2>
-      <label for="vet">Nombre</label>
-      <select id="vet"></select>
-      <label for="pin">PIN</label>
+      <h2>Aprobación de pedidos</h2>
+      <select id="vet" hidden></select>
+      <label for="pin">PIN DE INGRESO</label>
       <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8">
       <button class="btn" id="entrar" type="button">Entrar</button>
       <div class="msg" id="lerr"></div>
@@ -529,12 +528,12 @@ $('otro').onclick = function(){
 
 /* ---------- panel ---------- */
 $('entrar').onclick = function(){
-  var n = $('vet').value, p = $('pin').value.trim();
+  var n = '-', p = $('pin').value.trim();
   var le = $('lerr'); le.style.display = 'none';
-  if (!n || !p){ le.textContent = 'Elige tu nombre e ingresa el PIN.'; le.className = 'msg err'; return; }
+  if (!n || !p){ le.textContent = 'Ingresa tu PIN de ingreso.'; le.className = 'msg err'; return; }
   var b = $('entrar'); b.disabled = true;
   api('getPanel', n, p).then(function(d){
-    AUTH = { nombre: n, pin: p };
+    AUTH = { nombre: n, pin: p }; n = d.quien || n;
     $('pin').value = '';
     $('login').hidden = true; $('panel').hidden = false;
     $('hola').textContent = 'Hola, ' + n;
