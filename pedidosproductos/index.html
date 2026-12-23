@@ -786,13 +786,13 @@ function avisoReq(t, el){
 function anexarRequisitos(data){
   var q = requisitos();
   if (q.mort){
+    if (!FOTOS.mortalidad){ avisoModal('Falta la foto de mortalidad', 'Para pedir antibióticos tienes que enviar la foto del cuadro de mortalidad actual de la granja.', $('pick-mort')); return false; }
     var g = $('galp').value.trim();
     if (!g){ avisoReq('Escribe qué galpones se van a medicar.', $('galp')); return false; }
-    if (!FOTOS.mortalidad){ avisoReq('Falta la foto de la mortalidad actual de la granja (obligatoria con antibióticos).', $('pick-mort')); return false; }
     data.galpones = g; data.fotos = data.fotos || {}; data.fotos.mortalidad = FOTOS.mortalidad;
   }
   if (q.stock){
-    if (!FOTOS.stock){ avisoReq('Falta la foto del stock actual (obligatoria con insecticidas o control de plagas).', $('pick-stock')); return false; }
+    if (!FOTOS.stock){ avisoModal('Falta la foto del stock', 'Para pedir insecticidas o control de plagas tienes que enviar la foto del stock actual.', $('pick-stock')); return false; }
     data.fotos = data.fotos || {}; data.fotos.stock = FOTOS.stock;
   }
   return true;
@@ -805,6 +805,14 @@ function fotosHtml(p){
   if (f.stock) l.push('<a href="' + esc(f.stock) + '" target="_blank" rel="noopener">Foto stock</a>');
   if (l.length) h += '<div class="obs">' + l.join(' &middot; ') + '</div>';
   return h;
+}
+
+function avisoModal(titulo, texto, btnFoto){
+  var bg = document.createElement('div'); bg.className = 'ed-bg';
+  bg.innerHTML = '<div class="ed" style="margin-top:26vh;max-width:380px"><div style="font-size:18px;font-weight:700;margin-bottom:8px;color:#B3261E">' + esc(titulo) + '</div><div style="font-size:15px;margin-bottom:16px">' + esc(texto) + '</div><div class="eb"><button type="button" class="btn ghost c-no">Cerrar</button><button type="button" class="btn c-ok">Subir foto</button></div></div>';
+  document.body.appendChild(bg);
+  bg.querySelector('.c-no').onclick = function(){ bg.remove(); btnFoto.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  bg.querySelector('.c-ok').onclick = function(){ bg.remove(); btnFoto.click(); };
 }
 </script>
 </body>
